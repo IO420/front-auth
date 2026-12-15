@@ -63,6 +63,8 @@ export async function loginAction(formData: FormData, targetApp?: string) {
 
     cookieStore.set("authToken", token, cookieOptions);
     cookieStore.set("userName", user.userName, cookieOptions);
+    cookieStore.set("organization", user.organization, cookieOptions);
+
   } catch (error: any) {
     const errorMessage =
       error.response?.data?.message || "Credenciales incorrectas";
